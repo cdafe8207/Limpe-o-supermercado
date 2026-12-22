@@ -167,8 +167,8 @@ addEventListener('pointerup',()=>{down=false;steer=0;thr=0;stick.style.display='
 addEventListener('keydown',e=>keys[e.key.toLowerCase()]=1);addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
 // câmera no dedo (só celular e tablet)
 let yaw=0,lid=null,lx=0;
-wrap.addEventListener('pointerdown',e=>{if(document.body.dataset.dev==='desktop'||state!=='play'||lid!==null||e.target.closest('button,#set,#joy,#menu'))return;lid=e.pointerId;lx=e.clientX});
-addEventListener('pointermove',e=>{if(e.pointerId!==lid)return;yaw-=(e.clientX-lx)*.008;lx=e.clientX});
+wrap.addEventListener('pointerdown',e=>{if((document.body.dataset.dev==='desktop'&&!(down&&e.pointerType==='touch'))||state!=='play'||lid!==null||e.target.closest('button,#set,#joy,#menu'))return;lid=e.pointerId;lx=e.clientX});
+addEventListener('pointermove',e=>{if(e.pointerId!==lid)return;h-=(e.clientX-lx)*.008;lx=e.clientX});
 const lend=e=>{if(e.pointerId===lid)lid=null};addEventListener('pointerup',lend);addEventListener('pointercancel',lend);
 // mapa de sujeira
 let mapT=0;function drawMap(dt){const c=$('map');c.style.display=state==='menu'?'none':'block';mapT-=dt;if(mapT>0||state==='menu')return;mapT=.15;const q=c.getContext('2d'),k=c.width/W;
