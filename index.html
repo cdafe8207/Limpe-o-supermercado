@@ -41,13 +41,13 @@ body[data-dev=phone] #joy{display:block;--joy:120px}body[data-dev=tablet] #joy{d
 .eb{border:0;border-radius:99px;padding:8px 14px;background:#fff;color:#222;font-weight:900}
 #ed{display:none;position:absolute;left:8px;right:8px;bottom:8px;z-index:7;padding:8px;border-radius:14px;background:#10122bf2;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;font-size:13px}
 #ed input{width:42px;height:32px;vertical-align:middle;border:0;padding:0;background:none}#ed p{width:100%;text-align:center}
-</style></head><body>
+</style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#10122b"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"></head><body>
 <div id="wrap">
 <div id="hud"><div id="lbl">DIRT LEFT</div><div id="num">0</div><div id="wins">WINS 0/10</div></div>
 <div id="pops"></div><div id="stick"><i></i></div><div id="rat"></div><button id="mute">&#128266;</button><button id="gear">&#9881;</button><div id="joy"><i></i></div>
 <div id="set"><label>Volume <input type="range" id="vol" min="0" max="100"></label><label><input type="checkbox" id="mt"> Sem som</label><label>Dispositivo <select id="dev"><option value="auto">Automático</option><option value="phone">Celular</option><option value="tablet">Tablet</option><option value="desktop">Computador</option></select></label><button id="fs">Tela cheia (horizontal)</button></div><div id="rot">Gire o aparelho para a horizontal</div>
 <canvas id="map" width="240" height="240"></canvas><div id="banner"></div><div id="ed"><p id="edt">Toque num objeto para escolher. Arraste para mudar de lugar. Arraste o chão para andar pelo mapa.</p><label>Cor do escolhido <input type="color" id="ec" value="#ffffff" disabled></label><label>Sujeira <input type="color" id="edirt" value="#ffffff"></label><label>Ratos <input type="color" id="erat" value="#4a3b36"></label><button class="eb" id="ereset">Restaurar tudo</button><button class="eb" id="eok">Pronto</button></div>
-<div id="menu"><h1 id="ttl">SUPER SCRUB<br>Supermarket Chaos</h1><p id="how">Segure e arraste para limpar:<br>&uarr; frente &middot; &darr; tr&aacute;s &middot; &larr; &rarr; girar<br>Solte e ele para.</p><div class="row"><button class="sel on" data-i="0">🐭<small>Ratinho</small></button><button class="sel" data-i="1">🧹<small>Esfregão</small></button><button class="sel" data-i="2">🤖<small>Robô</small></button></div><button id="go">JOGAR</button></div>
+<div id="menu"><h1 id="ttl">SUPER SCRUB<br>Supermarket Chaos</h1><p id="how">Segure e arraste para limpar:<br>&uarr; frente &middot; &darr; tr&aacute;s &middot; &larr; &rarr; girar<br>Solte e ele para.</p><div class="row"><button class="sel on" data-i="0">🐭<small>Ratinho</small></button><button class="sel" data-i="1">🧹<small>Esfregão</small></button><button class="sel" data-i="2">🤖<small>Robô</small></button></div><button id="inst" class="eb" style="display:none">📲 Instalar aplicativo</button><button id="go">JOGAR</button></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
@@ -307,4 +307,11 @@ $('ereset').onclick=()=>{for(const k in items){move(k,0,0);delete ED.col[k];pain
 $('edirt').value=ED.dirt||'#ffffff';$('erat').value=ED.rat||DEF.colors.enemy;
 applyEd();build(sel);genDirt();
 })();
-</script></body></html>
+</script><script>
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+let ip=null;const ib=document.getElementById('inst');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;ib.style.display=''});
+ib.onclick=()=>{if(ip){ip.prompt();ip=null;ib.style.display='none'}};
+addEventListener('appinstalled',()=>ib.style.display='none');
+</script>
+</body></html>
